@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a2c">
+<meta name="description" content="SoundDoctor uses AI to help investigate unusual sounds from vehicles, home machines, power systems, water equipment, tools and business machinery.">
+<title>SoundDoctor — Listen. Understand. Fix.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+:root{--navy:#101a2c;--navy2:#17253b;--ink:#172338;--muted:#718096;--teal:#20c7b5;--teal-dark:#0d9f91;--pale:#e9fbf8;--line:#e7edf2;--white:#fff;--bg:#f4f7fa;--red:#e45b65;--amber:#f2b84b;--shadow:0 14px 40px rgba(22,42,66,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:auto;padding:0 24px}.topbar{background:var(--navy);color:#fff}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font:800 21px Manrope,sans-serif;letter-spacing:-.7px}.brandmark{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#35dfc8,#07998e);display:grid;place-items:center;box-shadow:0 7px 20px #20c7b544}.brandmark svg{width:24px}.navnote{font-size:13px;color:#a9b8c9}.hero{background:radial-gradient(ellipse at 85% 10%,#1c5360 0,transparent 34%),linear-gradient(120deg,#101a2c,#172b40);color:#fff;padding:55px 0 62px}.hero-inner{display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:40px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#72e4d7;background:#1b4a50;padding:8px 12px;border-radius:30px;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}.hero h1{font:800 clamp(36px,5vw,58px)/1.08 Manrope,sans-serif;letter-spacing:-2px;margin:18px 0 14px;max-width:650px}.hero h1 span{color:#4de0cf}.hero p{color:#bdcbd8;line-height:1.7;max-width:570px;font-size:16px;margin:0}.hero-visual{height:190px;border:1px solid #ffffff20;background:#ffffff09;border-radius:26px;display:grid;place-items:center;position:relative;overflow:hidden}.wave{display:flex;align-items:center;gap:6px;height:100px}.wave i{display:block;width:6px;border-radius:10px;background:linear-gradient(#58e8d9,#159f99);height:var(--h);opacity:.9}.visual-label{position:absolute;bottom:20px;color:#a9c8d0;font-size:12px;letter-spacing:1.4px;text-transform:uppercase}.main{padding:34px 0 70px}.layout{display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow);margin-bottom:20px}.stephead{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px}.stepnum{flex:0 0 36px;width:36px;height:36px;border-radius:12px;background:var(--pale);color:var(--teal-dark);display:grid;place-items:center;font-weight:800}.stephead h2{font:800 19px Manrope;margin:1px 0 5px}.stephead p{color:var(--muted);font-size:13px;margin:0;line-height:1.5}.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.category{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:17px 14px;text-align:left;transition:.18s;min-height:116px;color:var(--ink)}.category:hover{border-color:#8adbd2;transform:translateY(-2px)}.category.active{border-color:var(--teal);background:#effdfa;box-shadow:0 0 0 3px #20c7b51c}.cat-icon{font-size:25px;display:block;margin-bottom:12px}.category strong{font:700 14px Manrope;display:block}.category small{display:block;color:var(--muted);font-size:11px;margin-top:5px;line-height:1.4}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin-bottom:13px}.field label{display:block;font-size:12px;font-weight:700;color:#46566b;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;border:1px solid #dfe6ed;background:#fff;border-radius:11px;padding:13px 14px;outline:none;color:var(--ink);transition:.2s}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #20c7b51a}.field textarea{min-height:86px;resize:vertical}.machine-picks{display:flex;flex-wrap:wrap;gap:9px;margin:8px 0 18px}.machine-chip{border:1px solid #e0e8ee;background:#fff;color:#42536a;border-radius:30px;padding:9px 13px;font-size:12px;font-weight:600}.machine-chip.active{background:var(--pale);border-color:var(--teal);color:#087f75}.custom-machine{display:none}.custom-machine.show{display:block}.choice-row{display:flex;flex-wrap:wrap;gap:9px}.choice{border:1px solid #e0e8ee;background:#fff;border-radius:11px;padding:10px 13px;color:#526176;font-size:12px}.choice.active{background:var(--pale);border-color:var(--teal);color:#087f75;font-weight:700}.symptoms{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.symptom{border:1px solid #e1e8ee;background:#fff;border-radius:11px;padding:11px 9px;text-align:left;font-size:12px;color:#536176}.symptom.active{border-color:var(--teal);background:#effdfa;color:#087f75}.uploadbox{border:1.5px dashed #b9cbd5;background:#f8fbfc;border-radius:17px;padding:22px;text-align:center}.uploadicon{width:48px;height:48px;border-radius:15px;background:#e2f8f5;color:#078d82;display:grid;place-items:center;margin:0 auto 10px;font-size:22px}.uploadbox strong{font:700 14px Manrope}.uploadbox p{color:var(--muted);font-size:12px;margin:6px 0 14px}.upload-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800;font-size:13px;transition:.18s}.btn-primary{background:var(--teal);color:#062c2a;box-shadow:0 7px 18px #20c7b533}.btn-primary:hover{background:#36d8c7;transform:translateY(-1px)}.btn-dark{background:var(--navy2);color:#fff}.btn-light{background:#eef3f6;color:#536176}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.recordbtn{width:58px;height:58px;border-radius:50%;border:5px solid #d8f5f1;background:var(--teal);color:#063b38;font-size:19px;box-shadow:0 0 0 1px var(--teal)}.recordbtn.recording{background:#ed626c;color:#fff;border-color:#ffe0e2;animation:pulse 1s infinite}@keyframes pulse{50%{box-shadow:0 0 0 10px #ed626c22}}.recordline{display:flex;align-items:center;justify-content:center;gap:13px;margin:18px 0 5px}.timer{font:800 21px Manrope;font-variant-numeric:tabular-nums}.fileinfo{display:none;margin:14px 0 0;padding:12px;background:#effdfa;border-radius:11px;color:#087f75;font-size:12px;text-align:left}.fileinfo.show{display:block}.fileinfo audio,.fileinfo video{width:100%;margin-top:9px;max-height:180px}.analysewide{width:100%;margin-top:16px}.sidebar .panel{padding:20px}.sidebar h3{font:800 14px Manrope;margin:0 0 15px}.howstep{display:flex;gap:10px;margin:13px 0}.howicon{width:29px;height:29px;flex:0 0 29px;border-radius:9px;background:#effdfa;color:#078d82;display:grid;place-items:center;font-size:13px}.howstep strong{font-size:12px;display:block;margin:1px 0 3px}.howstep span{font-size:11px;color:var(--muted);line-height:1.45;display:block}.safety{background:#fff9eb;border:1px solid #f6e5be;border-radius:15px;padding:15px}.safety strong{font-size:12px;color:#986b19}.safety p{font-size:11px;color:#8b7448;line-height:1.55;margin:7px 0 0}.trust{font-size:11px;color:var(--muted);line-height:1.6;margin-top:14px}.footer{background:var(--navy);color:#a9b8c9;padding:24px 0;font-size:11px}.footerin{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.screen{display:none}.screen.active{display:block}.loadingpanel{text-align:center;padding:55px 25px}.loader{width:82px;height:82px;border:7px solid #e3f5f2;border-top-color:var(--teal);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 25px}@keyframes spin{to{transform:rotate(360deg)}}.loadingpanel h2{font:800 22px Manrope;margin:0 0 8px}.loadingpanel p{color:var(--muted);font-size:13px}.loadstatus{color:#078d82!important;font-weight:700;min-height:20px}.loadsteps{display:flex;justify-content:center;gap:7px;margin-top:23px}.loadsteps i{width:7px;height:7px;border-radius:50%;background:#cde9e5}.loadsteps i.on{background:var(--teal)}.reporttop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.reporttop h2{font:800 21px Manrope;margin:0}.pill{border-radius:30px;padding:7px 10px;font-size:10px;font-weight:800;background:#e9f8f4;color:#087e73}.reportbox{background:#fff;border:1px solid var(--line);border-radius:19px;padding:23px;box-shadow:var(--shadow);margin-top:16px}.reportbox h3{font:800 15px Manrope;margin:22px 0 8px}.reportbox p{font-size:13px;color:#5c6c7f;line-height:1.65;margin:6px 0}.reportbox ul{padding-left:19px;margin:7px 0}.reportbox li{font-size:13px;color:#536176;line-height:1.6;margin:5px 0}.matchbox{padding:13px 15px;border-radius:12px;background:#effdfa;color:#087f75;font-size:12px;line-height:1.5;margin:14px 0}.matchbox.no{background:#fff0f0;color:#b53b47}.matchbox.uncertain{background:#fff8e8;color:#946c1c}.problem{font:800 22px Manrope;letter-spacing:-.5px;margin:6px 0}.confidence{font-size:12px;color:#078d82;font-weight:800}.dangerbox{padding:14px;border-radius:13px;margin:14px 0;background:#eff8f2;border-left:4px solid #3caf78}.dangerbox.medium{background:#fff8e9;border-color:#e9ad38}.dangerbox.high,.dangerbox.emergency{background:#fff0f0;border-color:#e45b65}.dangerbox strong{font-size:12px}.dangerbox p{margin:5px 0 0}.report-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.error{display:none;background:#fff0f0;color:#a9313d;border:1px solid #f2c6ca;border-radius:12px;padding:13px;font-size:12px;margin-top:13px}.error.show{display:block}.hidden{display:none!important}.backlink{color:#087f75;font-size:12px;font-weight:800;text-decoration:none;display:inline-block;margin-bottom:16px}.disclaimer{font-size:10px!important;color:#8a96a4!important;border-top:1px solid var(--line);padding-top:12px;margin-top:18px!important}
+@media(max-width:820px){.hero-inner{grid-template-columns:1fr}.hero-visual{display:none}.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:15px}.sidebar .panel{margin:0}.hero{padding:42px 0}.main{padding-top:22px}}
+@media(max-width:560px){.shell{padding:0 15px}.nav{height:65px}.navnote{display:none}.hero h1{font-size:39px}.panel{padding:19px;border-radius:18px}.category-grid{grid-template-columns:repeat(2,1fr)}.category{min-height:106px;padding:14px}.fieldgrid{grid-template-columns:1fr;gap:0}.symptoms{grid-template-columns:repeat(2,1fr)}.sidebar{grid-template-columns:1fr}.reportbox{padding:18px}.reporttop{display:block}.reporttop .pill{display:inline-block;margin-top:10px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell nav">
+  <div class="brand"><div class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="#063b38" stroke-width="2.2" stroke-linecap="round"><path d="M3 12h3l2-7 4 14 3-10 2 3h4"/></svg></div>SoundDoctor</div>
+  <div class="navnote">AI-powered equipment sound screening</div>
+</div></header>
+<section class="hero"><div class="shell hero-inner">
+  <div><div class="eyebrow">✦ Smart sound diagnostics</div><h1>Listen closer.<br><span>Know what’s wrong.</span></h1><p>Record an unusual machine sound or upload a clip. SoundDoctor uses AI to help you understand what you might be hearing and what to do next.</p></div>
+  <div class="hero-visual"><div class="wave" aria-hidden="true" id="heroWave"></div><div class="visual-label">Sound intelligence</div></div>
+</div></section>
+<main class="shell main">
+<div class="layout">
+<div>
+<section id="formScreen" class="screen active">
+  <div class="panel">
+    <div class="stephead"><div class="stepnum">01</div><div><h2>Choose your machine</h2><p>Select the category that best describes your equipment.</p></div></div>
+    <div class="category-grid" id="categories"></div>
+  </div>
+  <div class="panel">
+    <div class="stephead"><div class="stepnum">02</div><div><h2>Tell us a little more</h2><p>Choose a machine or enter any machine name under Other.</p></div></div>
+    <div id="machineArea"><p style="color:#8995a4;font-size:13px">Choose a category above to see machine options.</p></div>
+    <div class="fieldgrid">
+      <div class="field"><label for="brand">Brand / model <span style="color:#9aa5b1;font-weight:400">(optional)</span></label><input id="brand" placeholder="e.g. Samsung, Toyota Hilux"></div>
+      <div class="field"><label for="when">When does the sound happen?</label><select id="when"><option value="">Choose a category and machine first</option></select></div>
+      <div class="field"><label for="duration">How long has it happened?</label><select id="duration"><option value="">Choose one</option><option>Just started today</option><option>A few days</option><option>Several weeks</option><option>Weeks and getting worse</option><option>For months</option></select></div>
+    </div>
+    <div class="field"><label>Any other signs? <span style="color:#9aa5b1;font-weight:400">(select all that apply)</span></label>
+      <div class="symptoms" id="symptoms"></div>
+    </div>
+    <div class="field"><label for="description">Anything else we should know? <span style="color:#9aa5b1;font-weight:400">(optional)</span></label><textarea id="description" placeholder="Describe what you hear, when it happens, or anything unusual you noticed..."></textarea></div>
+  </div>
+  <div class="panel">
+    <div class="stephead"><div class="stepnum">03</div><div><h2>Record or upload the sound</h2><p>Try to capture 10–20 seconds in a quiet environment, from a safe distance.</p></div></div>
+    <div class="uploadbox">
+      <div class="uploadicon">♫</div><strong>Capture your machine's sound</strong><p>Record with your microphone or choose a file from your device.</p>
+      <div class="recordline"><button class="recordbtn" id="recordBtn" title="Start recording">●</button><div><div class="timer" id="timer">00:00</div><div style="font-size:10px;color:#8493a3" id="recordState">Tap to start recording</div></div></div>
+      <div class="upload-actions"><button class="btn btn-dark" id="uploadBtn">↑ Choose audio / video</button><input id="fileInput" type="file" accept="audio/*,video/mp4,video/webm,video/quicktime" hidden></div>
+      <div class="fileinfo" id="fileInfo"></div>
+    </div>
+    <div class="error" id="errorBox" role="alert"></div>
+    <button class="btn btn-primary analysewide" id="analyseBtn" disabled>Analyse sound with AI&nbsp; →</button>
+    <p class="trust">Your recording is sent securely to the SoundDoctor server for analysis. It is not saved by this application after the request completes. Standard browser/server logs and Google's API data policies may still apply.</p>
+  </div>
+</section>
+
+<section id="loadingScreen" class="screen">
+  <div class="panel loadingpanel"><div class="loader"></div><h2>SoundDoctor is listening</h2><p>Gemini AI is analysing your recording. This can take a little while.</p><p class="loadstatus" id="loadStatus">Preparing your sound...</p><div class="loadsteps"><i class="on"></i><i></i><i></i><i></i></div></div>
+</section>
+
+<section id="reportScreen" class="screen">
+  <a href="#" class="backlink" id="backToForm">← Start another analysis</a>
+  <div class="reporttop"><h2>Your SoundDoctor report</h2><span class="pill" id="reportMachine">AI SOUND SCREENING</span></div>
+  <div class="reportbox">
+    <div id="matchBox" class="matchbox"></div>
+    <div style="font-size:10px;color:#8794a3;font-weight:800;letter-spacing:1px;text-transform:uppercase">Likely issue</div>
+    <div class="problem" id="problem"></div>
+    <div class="confidence" id="confidence"></div>
+    <h3>What the sound may indicate</h3><p id="explanation"></p>
+    <h3>What SoundDoctor heard</h3><p id="soundObserved"></p>
+    <p style="font-size:11px;color:#8995a4" id="audioQuality"></p>
+    <div class="dangerbox" id="dangerBox"><strong id="dangerTitle"></strong><p id="dangerReason"></p></div>
+    <h3>Other possible causes</h3><ul id="alternatives"></ul>
+    <h3>Can you keep using it?</h3><p id="continueUse"></p>
+    <h3>Safe checks you can try</h3><ul id="safeChecks"></ul>
+    <h3>Stop using it if...</h3><ul id="stopIf"></ul>
+    <h3>Who should inspect it?</h3><p id="professional"></p>
+    <h3>Estimated repair cost</h3><p id="cost"></p>
+    <div class="matchbox uncertain" id="recordTip"></div>
+    <p class="disclaimer">Important: This is an AI-generated screening result, not a confirmed diagnosis or a substitute for an inspection by a qualified technician. Sound alone cannot reliably identify every fault. Follow the equipment manufacturer's safety instructions. If there is immediate danger, stop using the equipment and seek professional help.</p>
+  </div>
+  <div class="report-actions"><button class="btn btn-primary" id="shareBtn">Share report</button><button class="btn btn-light" id="newBtn">Check another machine</button></div>
+</section>
+</div>
+<aside class="sidebar">
+  <div class="panel"><h3>How SoundDoctor works</h3>
+    <div class="howstep"><div class="howicon">1</div><div><strong>Select equipment</strong><span>Choose from six categories or enter your own machine.</span></div></div>
+    <div class="howstep"><div class="howicon">2</div><div><strong>Capture the sound</strong><span>Record a clip or upload a supported file.</span></div></div>
+    <div class="howstep"><div class="howicon">3</div><div><strong>AI analyses it</strong><span>Gemini checks the sound against the machine you selected.</span></div></div>
+    <div class="howstep"><div class="howicon">4</div><div><strong>Get next steps</strong><span>Review possible causes, safety advice and simple checks.</span></div></div>
+  </div>
+  <div class="panel"><div class="safety"><strong>⚠ Safety comes first</strong><p>Never put yourself near moving parts, exposed wiring, hot surfaces, fuel, gas or pressurised equipment to record a sound. Keep a safe distance. If you notice smoke, sparks, burning smells or a serious leak, stop the equipment if safe to do so.</p></div><p class="trust">SoundDoctor is an early fault-screening assistant. It does not certify equipment as safe.</p></div>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="shell footerin"><span>© <span id="year"></span> SoundDoctor. Listen. Understand. Fix.</span><span>AI-assisted sound screening · Not a professional inspection</span></div></footer>
+<script>
+const machineData = {
+ "Vehicles":{icon:"🚗",desc:"Cars, motorbikes, trucks",items:["Car","Motorbike","Truck","Van","Bus","Trailer","Other"]},
+ "Home Machines":{icon:"🏠",desc:"Everyday home appliances",items:["Fridge","Washing machine","Dishwasher","Microwave","Air conditioner","Freezer","Tumble dryer","Vacuum cleaner","Phone","Laptop","Other"]},
+ "Power":{icon:"⚡",desc:"Power generation and storage",items:["Generator","Inverter","Solar system","Battery system","UPS","Other"]},
+ "Water":{icon:"💧",desc:"Pumps, heating and plumbing",items:["Water pump","Borehole","Geyser","Pool pump","Pool system","Plumbing","Pressure pump","Other"]},
+ "Tools & Work":{icon:"🛠️",desc:"Workshop and garden equipment",items:["Drill","Compressor","Chainsaw","Lawnmower","Sewing machine","Angle grinder","Welder","Other"]},
+ "Farm & Business":{icon:"🚜",desc:"Agricultural and industrial equipment",items:["Tractor","Cold room","Industrial machine","Generator","Irrigation system","Conveyor","Other"]}
+};
+const contextOptions = {
+ "Vehicles": {when:["When starting the engine","While idling","While accelerating","While braking","While turning","While driving at low speed","While driving at high speed","When changing gears","When switching off","All the time","Intermittently"], symptoms:["Vibration or shaking","Loss of engine power","Difficulty starting","Warning light on dashboard","Smoke from exhaust","Burning smell","Fluid leaking","Brakes feel different","Steering feels unusual","Engine overheating"]},
+ "Home Machines": {when:["When switching on","While starting a 
